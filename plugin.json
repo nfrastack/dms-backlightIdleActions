@@ -1,0 +1,16 @@
+{
+    "id": "backlightIdleActions",
+    "name": "Backlight Idle Actions",
+    "description": "Battery/AC-aware pre-blank dim with restore on resume. Layers on top of DMS's existing idle pipeline.",
+    "version": "1.0.0",
+    "author": "nfrastack",
+    "type": "daemon",
+    "icon": "bedtime",
+    "component": "./backlightIdleActions.qml",
+    "settings": "./backlightIdleActionsSettings.qml",
+    "permissions": [
+        "settings_read",
+        "settings_write",
+        "process"
+    ]
+}

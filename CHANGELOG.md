@@ -1,0 +1,12 @@
+## 1.0.0 2026-05-03 <code at nfrastack dot com>
+
+   ### Added
+      - Initial release
+      - Native `Quickshell.Wayland.IdleMonitor` daemon (no hypridle / swayidle)
+      - Per-AC and per-battery dim profiles with independent timeouts
+      - Reactive AC/battery profile switching
+      - Snapshot-and-restore of pre-dim brightness with `brightnessctl -r` fallback
+      - Smooth fade between current and target brightness
+      - Bar-pill timeout slider capped to DMS's `*MonitorTimeout - 1` so dim always fires before blank
+      - Verbose-log toggle gating diagnostic output (heartbeat, profile changes, monitor state)
+      - "Respect idle inhibitors" toggle to bypass any Wayland-level inhibitor
