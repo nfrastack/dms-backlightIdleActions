@@ -2,6 +2,7 @@
 
    ### Changed
       - Use Theme tokens for button and icon sizes
+      - Use dms cards for AC and battery profiles
 
 ## 1.0.0 2026-05-03 <code at nfrastack dot com>
 

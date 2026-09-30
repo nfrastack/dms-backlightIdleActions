@@ -202,19 +202,14 @@ PluginSettings {
         }
     }
 
-    // AC Profile --
-    Rectangle {
+    DankCard {
         width: parent.width
-        height: acColumn.implicitHeight + Theme.spacingM * 2
-        radius: Theme.cornerRadius
-        color: "transparent"
-        border.width: 1
-        border.color: Theme.outlineMedium
+        implicitHeight: acColumn.implicitHeight + pad * 2
+        pad: Theme.spacingM
 
         Column {
             id: acColumn
-            anchors.fill: parent
-            anchors.margins: Theme.spacingM
+            width: parent.width
             spacing: Theme.spacingM
 
             Row {
@@ -298,19 +293,14 @@ PluginSettings {
         }
     }
 
-    // Battery
-    Rectangle {
+    DankCard {
         width: parent.width
-        height: battColumn.implicitHeight + Theme.spacingM * 2
-        radius: Theme.cornerRadius
-        color: "transparent"
-        border.width: 1
-        border.color: Theme.outlineMedium
+        implicitHeight: battColumn.implicitHeight + pad * 2
+        pad: Theme.spacingM
 
         Column {
             id: battColumn
-            anchors.fill: parent
-            anchors.margins: Theme.spacingM
+            width: parent.width
             spacing: Theme.spacingM
 
             Row {
