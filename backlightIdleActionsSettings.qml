@@ -155,9 +155,9 @@ PluginSettings {
         DankButton {
             text: root.refreshing ? "Refreshing..." : "Refresh devices"
             iconName: "refresh"
-            buttonHeight: 28
+            buttonHeight: Theme.buttonHeightXXS
             horizontalPadding: Theme.spacingS
-            iconSize: 16
+            iconSize: Theme.iconSizeSmall
             enabled: !root.refreshing
             onClicked: refreshProc.running = true
         }
