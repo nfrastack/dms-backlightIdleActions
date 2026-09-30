@@ -72,7 +72,6 @@ PluginComponent {
         running: true
         interval: 0
         onTriggered: {
-            root.migrateLegacyNested();
             console.info("idleActions: daemon started."
                 + " onBatt=" + root.onBatt
                 + " curEnabled=" + root.curEnabled
@@ -80,30 +79,6 @@ PluginComponent {
                 + " displayDevice=" + root.displayDevice
                 + " kbdDevice=" + root.kbdDevice
                 + " respectInhibitors=" + root.respectInhibitorsSetting);
-        }
-    }
-
-    function migrateLegacyNested() {
-        if (!pluginService) return;
-        const acN = pluginData.ac;
-        const battN = pluginData.batt;
-        const setIfMissing = (flatKey, val) => {
-            if (val === undefined) return;
-            if (pluginData[flatKey] !== undefined) return;
-            console.info("idleActions: migrating legacy " + flatKey + " <- " + val);
-            pluginService.savePluginData(root.pluginId, flatKey, val);
-        };
-        if (acN && typeof acN === "object") {
-            setIfMissing("acEnabled", acN.enabled);
-            setIfMissing("acTimeout", acN.timeout);
-            setIfMissing("acDimDisplayPercent", acN.dimDisplayPercent);
-            setIfMissing("acDimKbdPercent", acN.dimKbdPercent);
-        }
-        if (battN && typeof battN === "object") {
-            setIfMissing("battEnabled", battN.enabled);
-            setIfMissing("battTimeout", battN.timeout);
-            setIfMissing("battDimDisplayPercent", battN.dimDisplayPercent);
-            setIfMissing("battDimKbdPercent", battN.dimKbdPercent);
         }
     }
 
