@@ -33,7 +33,7 @@ Backlight Idle Actions is a DankMaterialShell (DMS) daemon plugin that adds a pr
 
 ## Requirements
 
-- DankMaterialShell 1.5-beta or later (provides `Quickshell.Wayland.IdleMonitor` and `DisplayService.setBrightness(_, _, suppressOsd)`)
+- DankMaterialShell 1.6 or later
 - A Wayland compositor that implements `ext-idle-notify-v1` (Hyprland, niri, Sway)
 - Optional: `brightnessctl` (fallback restore path)
 
@@ -46,7 +46,7 @@ Backlight Idle Actions is a DankMaterialShell (DMS) daemon plugin that adds a pr
 
 ```bash
 mkdir -p ~/.config/DankMaterialShell/plugins/
-git clone https://github.com/daveconroy/dms-backlightIdleActions ~/.config/DankMaterialShell/plugins/backlightIdleActions
+git clone https://github.com/nfrastack/dms-backlightIdleActions ~/.config/DankMaterialShell/plugins/backlightIdleActions
 ```
 
 Reload DMS, then enable Idle Actions in Settings -> Plugins.

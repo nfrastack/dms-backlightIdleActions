@@ -1,4 +1,4 @@
-## 1.1.0dev 2026-09-30 <code at nfrastack dot com>
+## 1.1.0 2026-09-30 <code at nfrastack dot com>
 
    ### Changed
       - Use Theme tokens for button and icon sizes
