@@ -127,7 +127,7 @@ PluginComponent {
         onTriggered: {
             console.info("idleActions: heartbeat isIdle=" + idleMon.isIdle
                 + " sessionInhibited=" + (typeof SessionService !== "undefined" ? SessionService.idleInhibited : "?")
-                + " mediaPlaying=" + (typeof IdleService !== "undefined" ? IdleService.mediaPlaying : "?")
+                + " mediaPlaying=" + (typeof MprisController !== "undefined" && MprisController.activePlayer ? MprisController.activePlayer.isPlaying : "?")
                 + " respectInhibitors=" + idleMon.respectInhibitors);
         }
     }

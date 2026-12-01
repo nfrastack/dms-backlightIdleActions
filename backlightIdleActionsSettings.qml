@@ -4,6 +4,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 PluginSettings {
@@ -152,7 +153,7 @@ PluginSettings {
     Row {
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: root.refreshing ? "Refreshing..." : "Refresh devices"
             iconName: "refresh"
             buttonHeight: Theme.buttonHeightXXS
@@ -176,7 +177,7 @@ PluginSettings {
         id: displayLoader
         width: parent.width
         active: true
-        sourceComponent: DankDropdown {
+        sourceComponent: DDropdown {
             text: "Display backlight device"
             description: "Usually backlight:* - pick (none) to skip"
             enableFuzzySearch: true
@@ -191,7 +192,7 @@ PluginSettings {
         id: kbdLoader
         width: parent.width
         active: true
-        sourceComponent: DankDropdown {
+        sourceComponent: DDropdown {
             text: "Keyboard backlight device"
             description: "Usually leds:*::kbd_backlight - pick (none) to skip"
             enableFuzzySearch: true
@@ -202,7 +203,7 @@ PluginSettings {
         }
     }
 
-    DankCard {
+    DCard {
         width: parent.width
         implicitHeight: acColumn.implicitHeight + pad * 2
         pad: Theme.spacingM
@@ -214,7 +215,7 @@ PluginSettings {
 
             Row {
                 spacing: Theme.spacingS
-                DankIcon { name: "power"; size: Theme.iconSizeSmall; color: Theme.surfaceText
+                DIcon { name: "power"; size: Theme.iconSizeSmall; color: Theme.surfaceText
                            anchors.verticalCenter: parent.verticalCenter }
                 StyledText {
                     text: "On AC"
@@ -225,7 +226,7 @@ PluginSettings {
                 }
             }
 
-            DankToggle {
+            DToggle {
                 width: parent.width
                 text: "Enable pre-blank dim"
                 checked: pluginData.acEnabled === true
@@ -248,7 +249,7 @@ PluginSettings {
                     wrapMode: Text.WordWrap
                     width: parent.width
                 }
-                DankSlider {
+                DSlider {
                     width: parent.width
                     value: pluginData.acTimeout ?? 600
                     minimum: 5
@@ -256,7 +257,7 @@ PluginSettings {
                         ? Math.max(5, SettingsData.acMonitorTimeout - 1)
                         : 1800
                     unit: "s"
-                    leftIcon: "schedule"
+                    startIcon: "schedule"
                     onSliderDragFinished: v => root.saveValue("acTimeout", v)
                 }
             }
@@ -265,13 +266,13 @@ PluginSettings {
                 width: parent.width
                 spacing: Theme.spacingXS
                 StyledText { text: "Display dim percent"; font.pixelSize: Appearance.fontSize.normal; color: Theme.surfaceText }
-                DankSlider {
+                DSlider {
                     width: parent.width
                     value: pluginData.acDimDisplayPercent ?? 20
                     minimum: 0
                     maximum: 100
                     unit: "%"
-                    leftIcon: "brightness_5"
+                    startIcon: "brightness_5"
                     onSliderDragFinished: v => root.saveValue("acDimDisplayPercent", v)
                 }
             }
@@ -280,20 +281,20 @@ PluginSettings {
                 width: parent.width
                 spacing: Theme.spacingXS
                 StyledText { text: "Keyboard dim percent"; font.pixelSize: Appearance.fontSize.normal; color: Theme.surfaceText }
-                DankSlider {
+                DSlider {
                     width: parent.width
                     value: pluginData.acDimKbdPercent ?? 0
                     minimum: 0
                     maximum: 100
                     unit: "%"
-                    leftIcon: "keyboard"
+                    startIcon: "keyboard"
                     onSliderDragFinished: v => root.saveValue("acDimKbdPercent", v)
                 }
             }
         }
     }
 
-    DankCard {
+    DCard {
         width: parent.width
         implicitHeight: battColumn.implicitHeight + pad * 2
         pad: Theme.spacingM
@@ -305,7 +306,7 @@ PluginSettings {
 
             Row {
                 spacing: Theme.spacingS
-                DankIcon { name: "battery_full"; size: Theme.iconSizeSmall; color: Theme.surfaceText
+                DIcon { name: "battery_full"; size: Theme.iconSizeSmall; color: Theme.surfaceText
                            anchors.verticalCenter: parent.verticalCenter }
                 StyledText {
                     text: "On Battery"
@@ -316,7 +317,7 @@ PluginSettings {
                 }
             }
 
-            DankToggle {
+            DToggle {
                 width: parent.width
                 text: "Enable pre-blank dim"
                 checked: pluginData.battEnabled === true
@@ -339,7 +340,7 @@ PluginSettings {
                     wrapMode: Text.WordWrap
                     width: parent.width
                 }
-                DankSlider {
+                DSlider {
                     width: parent.width
                     value: pluginData.battTimeout ?? 30
                     minimum: 5
@@ -347,7 +348,7 @@ PluginSettings {
                         ? Math.max(5, SettingsData.batteryMonitorTimeout - 1)
                         : 1800
                     unit: "s"
-                    leftIcon: "schedule"
+                    startIcon: "schedule"
                     onSliderDragFinished: v => root.saveValue("battTimeout", v)
                 }
             }
@@ -356,13 +357,13 @@ PluginSettings {
                 width: parent.width
                 spacing: Theme.spacingXS
                 StyledText { text: "Display dim percent"; font.pixelSize: Appearance.fontSize.normal; color: Theme.surfaceText }
-                DankSlider {
+                DSlider {
                     width: parent.width
                     value: pluginData.battDimDisplayPercent ?? 10
                     minimum: 0
                     maximum: 100
                     unit: "%"
-                    leftIcon: "brightness_5"
+                    startIcon: "brightness_5"
                     onSliderDragFinished: v => root.saveValue("battDimDisplayPercent", v)
                 }
             }
@@ -371,13 +372,13 @@ PluginSettings {
                 width: parent.width
                 spacing: Theme.spacingXS
                 StyledText { text: "Keyboard dim percent"; font.pixelSize: Appearance.fontSize.normal; color: Theme.surfaceText }
-                DankSlider {
+                DSlider {
                     width: parent.width
                     value: pluginData.battDimKbdPercent ?? 0
                     minimum: 0
                     maximum: 100
                     unit: "%"
-                    leftIcon: "keyboard"
+                    startIcon: "keyboard"
                     onSliderDragFinished: v => root.saveValue("battDimKbdPercent", v)
                 }
             }
@@ -397,18 +398,18 @@ PluginSettings {
             wrapMode: Text.WordWrap
             width: parent.width
         }
-        DankSlider {
+        DSlider {
             width: parent.width
             value: pluginData.fadeDurationMs ?? 500
             minimum: 0
             maximum: 3000
             unit: "ms"
-            leftIcon: "animation"
+            startIcon: "animation"
             onSliderDragFinished: v => root.saveValue("fadeDurationMs", v)
         }
     }
 
-    DankToggle {
+    DToggle {
         width: parent.width
         text: "Respect idle inhibitors"
         description: "When ON, dim is suppressed while any app holds an idle inhibitor (audioInhibit while MPRIS is playing, vlc, audio, etc.). Default OFF so dim always fires - you probably want this."
@@ -419,7 +420,7 @@ PluginSettings {
         }
     }
 
-    DankToggle {
+    DToggle {
         width: parent.width
         text: "Verbose log"
         description: "Print detailed messages to quickshell stderr (journalctl --user -t quickshell)"

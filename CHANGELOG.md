@@ -1,3 +1,11 @@
+## 1.1.1 2026-12-01 <code at nfrastack dot com>
+
+   ### Fixed
+      - migrate settings ui from removed dankcard to dcard for dms 2.2 compatibility
+      - migrate remaining dank widgets to d widgets (dbutton, dtoggle, dslider, ddropdown, dicon)
+      - use starticon instead of deprecated lefticon on sliders
+      - replace removed idleservice.mediaplaying with mpriscontroller active player state in heartbeat log
+
 ## 1.1.0 2026-09-30 <code at nfrastack dot com>
 
    ### Changed
