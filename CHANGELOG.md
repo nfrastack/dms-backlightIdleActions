@@ -1,3 +1,10 @@
+## 1.1.2 2026-12-02 <code at nfrastack dot com>
+
+   ### Fixed
+      - read brightness map from brightnessservice instead of displayservice facade which no longer forwards it
+      - write dim/restore levels through brightnessservice directly
+      - log known brightness keys when a device reading misses in verbose mode
+
 ## 1.1.1 2026-12-01 <code at nfrastack dot com>
 
    ### Fixed

@@ -133,11 +133,14 @@ PluginComponent {
     }
 
     function _currentPct(deviceKey) {
-        if (!deviceKey || !DisplayService) return -1;
-        const m = DisplayService.deviceBrightness;
+        if (!deviceKey || !BrightnessService) return -1;
+        const m = BrightnessService.deviceBrightness;
         if (!m) return -1;
         const v = m[deviceKey];
-        return (typeof v === "number" && !isNaN(v)) ? Math.round(v) : -1;
+        if (typeof v === "number" && !isNaN(v)) return Math.round(v);
+        if (root.debugLog) console.info("idleActions: no reading for " + deviceKey
+            + " (known keys: " + Object.keys(m).join(", ") + ")");
+        return -1;
     }
 
     function _startFade(displayFrom, displayTo, kbdFrom, kbdTo) {
@@ -161,14 +164,14 @@ PluginComponent {
             const pct = Math.round(fadeS.displayFrom + (fadeS.displayTo - fadeS.displayFrom) * t);
             if (pct !== fadeS.displayLast) {
                 fadeS.displayLast = pct;
-                DisplayService.setBrightness(pct, root.displayDevice, true);
+                BrightnessService.setBrightness(pct, root.displayDevice, true);
             }
         }
         if (root.kbdDevice && fadeS.kbdFrom >= 0 && fadeS.kbdTo >= 0) {
             const pct = Math.round(fadeS.kbdFrom + (fadeS.kbdTo - fadeS.kbdFrom) * t);
             if (pct !== fadeS.kbdLast) {
                 fadeS.kbdLast = pct;
-                DisplayService.setBrightness(pct, root.kbdDevice, true);
+                BrightnessService.setBrightness(pct, root.kbdDevice, true);
             }
         }
         if (t >= 1) {
