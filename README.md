@@ -2,7 +2,7 @@
 
 ## About
 
-Backlight Idle Actions is a DankMaterialShell (DMS) daemon plugin that adds a pre-blank dim stage to DMS's existing AC/battery idle pipeline. When the user is idle for the configured timeout, the plugin silently lowers the display backlight and keyboard backlight (with an optional fade) and restores them on resume, meant as a replacement for `swayidle` or `hypridle`.
+Backlight Idle Actions is a Dux Shell (DMS) daemon plugin that adds a pre-blank dim stage to DMS's existing AC/battery idle pipeline. When the user is idle for the configured timeout, the plugin silently lowers the display backlight and keyboard backlight (with an optional fade) and restores them on resume, meant as a replacement for `swayidle` or `hypridle`.
 
 ## Features
 
@@ -33,7 +33,7 @@ Backlight Idle Actions is a DankMaterialShell (DMS) daemon plugin that adds a pr
 
 ## Requirements
 
-- DankMaterialShell 1.6 or later
+- Dux Shell 1.6 or later
 - A Wayland compositor that implements `ext-idle-notify-v1` (Hyprland, niri, Sway)
 - Optional: `brightnessctl` (fallback restore path)
 
