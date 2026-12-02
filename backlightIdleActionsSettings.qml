@@ -86,7 +86,7 @@ PluginSettings {
         onRunningChanged: {
             if (running) { buffer = ""; return; }
             const lines = buffer.split("\n").map(l => l.trim()).filter(l => l.length > 0);
-            const parsed = lines.map(l => ({ id: l, name: l }));
+            const parsed = lines.map(l => ({ id: l, name: friendlyDeviceName(l, l.substring(0, l.indexOf(":")), "") }));
             if (parsed.length === 0) {
                 root.refreshError = "No devices found via dms brightness list or sysfs.";
                 return;
@@ -96,6 +96,17 @@ PluginSettings {
             displayLoader.active = false; displayLoader.active = true;
             kbdLoader.active = false; kbdLoader.active = true;
         }
+    }
+
+    function friendlyDeviceName(id, deviceClass, rawName) {
+        const full = (rawName || id.substring(id.indexOf(":") + 1) || id).trim();
+        if (full.indexOf("kbd_backlight") >= 0) return "Keyboard backlight";
+        const short = full.indexOf("::") >= 0 ? full.substring(full.lastIndexOf("::") + 2) : full;
+        const pretty = short.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+        if (deviceClass === "backlight") return pretty + " (display)";
+        if (deviceClass === "ddc") return pretty + " (monitor)";
+        if (deviceClass === "software") return pretty + " (software)";
+        return pretty + " (led)";
     }
 
     function parseBrightnessList(text) {
@@ -108,10 +119,10 @@ PluginSettings {
             if (line.indexOf("─") >= 0 || line.indexOf("---") === 0) continue;
             const m = line.match(/^(\S+)\s+(\S+)\s+(\S.*?)\s+(\S+)\s*$/);
             if (m) {
-                out.push({ id: m[1], name: m[1] + "  (" + m[2] + ")" });
+                out.push({ id: m[1], name: friendlyDeviceName(m[1], m[2], m[3]) });
             } else {
                 const tok = line.trim().split(/\s+/)[0];
-                if (tok && tok.indexOf(":") > 0) out.push({ id: tok, name: tok });
+                if (tok && tok.indexOf(":") > 0) out.push({ id: tok, name: friendlyDeviceName(tok, tok.substring(0, tok.indexOf(":")), "") });
             }
         }
         return out;

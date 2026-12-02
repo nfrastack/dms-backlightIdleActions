@@ -1,3 +1,8 @@
+## 1.1.3 2026-12-02 <code at nfrastack dot com>
+
+   ### Changed
+      - use friendly device names in discovery
+
 ## 1.1.2 2026-12-02 <code at nfrastack dot com>
 
    ### Fixed
